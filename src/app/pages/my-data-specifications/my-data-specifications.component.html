@@ -21,8 +21,10 @@ SPDX-License-Identifier: Apache-2.0
     <h1>My Data Specifications</h1>
   </div>
   <div class="mdm-my-data-specifications__sort-row">
+    <!-- Keep the filter visible even when the selected status yields no results,
+         otherwise the user cannot switch back to "All" (#477). -->
     <mat-form-field
-      *ngIf="hasMultipleStatuses && filteredDataSpecifications.length > 0"
+      *ngIf="hasMultipleStatuses && allDataSpecifications.length > 0"
       appearance="outline"
     >
       <mat-label>Filter by status</mat-label>

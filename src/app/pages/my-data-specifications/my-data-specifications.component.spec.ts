@@ -249,5 +249,14 @@ describe('MyDataSpecificationsComponent', () => {
         );
       }
     );
+
+    it('should keep the status filter available when a status has no matches', () => {
+      const event = { value: 'archived' } as unknown as MatSelectChange;
+
+      harness.component.filterByStatus(event);
+
+      expect(harness.component.filteredDataSpecifications).toStrictEqual([]);
+      expect(harness.component.hasMultipleStatuses).toBe(true);
+    });
   });
 });
